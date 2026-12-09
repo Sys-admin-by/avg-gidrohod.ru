@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: avg-gidrohod-mysql-service
+  namespace: site-avg-gidrohod
+spec:
+  ports:
+    - port: 3306
+  selector:
+    app: avg-gidrohod-mysql
+  clusterIP: None # Headless-сэрвіс для StatefulSet
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: avg-gidrohod-mysql
+  namespace: site-avg-gidrohod
+spec:
+  serviceName: "avg-gidrohod-mysql-service"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: avg-gidrohod-mysql
+  template:
+    metadata:
+      labels:
+        app: avg-gidrohod-mysql
+    spec:
+      containers:
+        - name: avg-gidrohod-mysql
+          image: mysql:8.0
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "13243546QaWs"
+            - name: MYSQL_DATABASE
+              value: "wordpress475"
+            - name: MYSQL_USER
+              value: "wordpressuser475"
+            - name: MYSQL_PASSWORD
+              value: "YJ^!CXoN7%28"
+          ports:
+            - containerPort: 3306
+              name: mysql
+          volumeMounts:
+            - name: avg-gidrohod-mysql-persistent-storage
+              mountPath: /var/lib/mysql
+  volumeClaimTemplates:
+    - metadata:
+        name: avg-gidrohod-mysql-persistent-storage
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        storageClassName: longhorn
+        resources:
+          requests:
+            storage: 5Gi
