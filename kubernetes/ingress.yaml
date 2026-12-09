@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: avg-gidrohod-ingress
+  namespace: site-avg-gidrohod
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  rules:
+    - host: avg-gidrohod.ru
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: avg-gidrohod-service
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - avg-gidrohod.ru
+      secretName: avg-gidrohod-tls
