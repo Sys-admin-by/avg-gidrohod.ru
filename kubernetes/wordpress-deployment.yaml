@@ -51,7 +51,7 @@ spec:
       targetPort: 80
       protocol: TCP
   selector:
-    app: wordpress-atz
+    app: wordpress-avg-gidrohod
   type: ClusterIP
 ---
 apiVersion: apps/v1
@@ -110,4 +110,4 @@ spec:
             name: nginx-config
         - name: avg-gidrohod-root-volume
           persistentVolumeClaim:
-            claimName: atz-content-pvc
+            claimName: avg-gidrohod-content-pvc
