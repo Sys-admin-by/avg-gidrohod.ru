@@ -8,7 +8,12 @@ data:
     server {
         listen 80;
         root /var/www/html;
-        index my-tem.php index.php index.html;
+        index index.php index.html;
+
+        # Перехватываем запрос от IIS и внутренне отдаем index.html (или index.php)
+        location = /my-tem.html {
+            try_files /index.html /index.php?$args;
+        }
 
         location / {
             try_files $uri $uri/ /index.php?$args;
