@@ -8,7 +8,7 @@ data:
     server {
         listen 80;
         root /var/www/html;
-        index index.php index.html;
+        index my-tem.php index.php index.html;
 
         location / {
             try_files $uri $uri/ /index.php?$args;
