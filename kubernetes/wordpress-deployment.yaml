@@ -10,19 +10,6 @@ data:
         root /var/www/html;
         index index.php index.html;
 
-        # Перехватываем запрос от IIS и передаем в WordPress как корень сайта
-        location = /my-tem.html {
-            fastcgi_pass 127.0.0.1:9000;
-            include fastcgi_params;
-            fastcgi_param SCRIPT_FILENAME $document_root/index.php;
-            fastcgi_param REQUEST_URI /;
-        }
-
-        # Закрываем xmlrpc.php от спама и брутфорса (опционально)
-        location = /xmlrpc.php {
-            deny all;
-        }
-
         location / {
             try_files $uri $uri/ /index.php?$args;
         }
